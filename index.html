@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>South Spice Restaurant</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="branding">
+        <div class="logo-circle">NP</div>
+        <div>
+          <h1>South Spice Restaurant</h1>
+          <p class="tagline">Authentic South Indian Flavours, Fresh & Fast</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#cart">Cart</a>
+        <a href="#admin">Manage Menu (CRUD)</a>
+        <a href="#sales">Sales Report</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-content">
+          <h2>Delicious food at your fingertips</h2>
+          <p>
+            Tap on your favourite dish to add it to the cart. Simple, fast and
+            delightful dining experience.
+          </p>
+          <button class="primary-btn" onclick="scrollToMenu()">View Menu</button>
+        </div>
+        <div class="hero-image-grid">
+          <div class="hero-img hero-img-1"></div>
+          <div class="hero-img hero-img-2"></div>
+          <div class="hero-img hero-img-3"></div>
+        </div>
+      </section>
+
+      <!-- Menu + Cart Layout -->
+      <section id="menu" class="content-layout">
+        <!-- Menu Grid -->
+        <div class="card menu-card">
+          <div class="card-header">
+            <h3>Menu</h3>
+            <span class="hint">Click an item to add to cart</span>
+          </div>
+          <div id="menuGrid" class="menu-grid"></div>
+        </div>
+
+        <!-- Cart / Billing -->
+        <aside id="cart" class="card cart-card">
+          <div class="card-header">
+            <h3>Cart & Billing</h3>
+          </div>
+
+          <div id="cartItems" class="cart-items empty">
+            <p class="empty-text">Your cart is empty. Start by adding some dishes!</p>
+          </div>
+
+          <div class="cart-summary">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="subtotalAmount">₹0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>GST (3%)</span>
+              <span id="taxAmount">₹0.00</span>
+            </div>
+            <div class="summary-row grand-total">
+              <span>Total Payable</span>
+              <span id="totalAmount">₹0.00</span>
+            </div>
+          </div>
+
+          <div class="payment-qr">
+            <div>
+              <p class="qr-title">Scan &amp; Pay</p>
+              <p class="qr-meta">UPI ID: southspice@upi</p>
+            </div>
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=southspice@upi&pn=South%20Spice"
+              alt="UPI Payment QR"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="cart-actions">
+            <button id="clearCartBtn" class="ghost-btn" disabled>Clear Cart</button>
+            <button id="printInvoiceBtn" class="secondary-btn" disabled>
+              Print Invoice
+            </button>
+            <button id="payNowBtn" class="primary-btn" disabled>Pay Now</button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Admin CRUD Section -->
+      <section id="admin" class="admin-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>Manage Menu (CRUD)</h3>
+            <span class="hint">Create, Read, Update, Delete menu items</span>
+          </div>
+
+          <form id="menuForm" class="menu-form">
+            <input type="hidden" id="editingId" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="itemName">Item Name</label>
+                <input
+                  type="text"
+                  id="itemName"
+                  placeholder="Eg: Dosa"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="itemPrice">Price (₹)</label>
+                <input
+                  type="number"
+                  id="itemPrice"
+                  placeholder="Eg: 60"
+                  min="1"
+                  step="1"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="itemCategory">Category</label>
+                <select id="itemCategory">
+                  <option value="Breakfast">Breakfast</option>
+                  <option value="Tiffin">Tiffin</option>
+                  <option value="Rice">Rice</option>
+                  <option value="Beverage">Beverage</option>
+                  <option value="Others">Others</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="itemImageUrl">Image URL</label>
+                <input
+                  type="url"
+                  id="itemImageUrl"
+                  placeholder="Paste image URL (optional)"
+                />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-btn" id="saveMenuItemBtn">
+                Save Item
+              </button>
+              <button type="button" class="ghost-btn" id="resetFormBtn">
+                Reset
+              </button>
+            </div>
+          </form>
+
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Price (₹)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sales report -->
+      <section id="sales" class="sales-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>Sales Report</h3>
+            <span class="hint">All paid bills captured automatically</span>
+          </div>
+
+          <div class="sales-highlight">
+            <div>
+              <p class="highlight-label">Total Orders</p>
+              <p id="totalOrders" class="highlight-value">0</p>
+            </div>
+            <div>
+              <p class="highlight-label">Revenue</p>
+              <p id="totalRevenue" class="highlight-value">₹0.00</p>
+            </div>
+            <div>
+              <p class="highlight-label">Avg Ticket</p>
+              <p id="averageOrder" class="highlight-value">₹0.00</p>
+            </div>
+          </div>
+
+          <div class="form-actions" style="justify-content: flex-start; margin-bottom: 10px;">
+            <button type="button" class="ghost-btn" id="clearSalesBtn">
+              Clear Sales Report
+            </button>
+          </div>
+
+          <div class="sales-table-wrapper">
+            <table class="sales-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Date &amp; Time</th>
+              <th>Items</th>
+              <th>Subtotal</th>
+              <th>GST</th>
+              <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="salesTableBody">
+                <tr class="sales-empty">
+                  <td colspan="6">No payments yet. Complete a bill to see it here.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Hidden invoice for printing -->
+    <section id="invoiceSection" class="invoice hidden">
+      <div class="invoice-inner">
+        <h2>South Spice Restaurant</h2>
+        <p class="muted">Order Invoice</p>
+        <p id="invoiceDate"></p>
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Price</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="invoiceBody"></tbody>
+        </table>
+        <div class="invoice-summary">
+          <p><span>Subtotal:</span> <span id="invoiceSubtotal"></span></p>
+          <p><span>GST (3%):</span> <span id="invoiceTax"></span></p>
+          <p class="grand"><span>Amount Paid:</span> <span id="invoiceTotal"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> South Spice Restaurant. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
