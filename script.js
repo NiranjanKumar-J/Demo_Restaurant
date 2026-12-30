@@ -335,7 +335,7 @@ function handlePayNow() {
   saveSalesReport();
   renderSalesReport();
 
-  alert(`Payment of ${formatCurrency(total)} received. Thank you!`);
+  alert(`Demo payment of ${formatCurrency(total)} recorded locally. No money was transferred.`);
 
   cart = [];
   renderCart();
@@ -388,7 +388,7 @@ function upsertMenuItem(e) {
   const category = itemCategorySelect.value;
   const imageUrl = itemImageUrlInput.value.trim();
 
-  if (!name || !price) return;
+  if (!name || !Number.isFinite(price) || price <= 0) return;
 
   const existingId = editingIdInput.value;
   if (existingId) {
@@ -483,7 +483,7 @@ function renderSalesReport() {
   if (!salesReport.length) {
     salesTableBody.innerHTML = `
       <tr class="sales-empty">
-        <td colspan="6">No payments yet. Complete a bill to see it here.</td>
+        <td colspan="6">No demo sales yet. Complete a simulated bill to see it here.</td>
       </tr>
     `;
   } else {
