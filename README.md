@@ -1,5 +1,7 @@
 # Restaurant billing demo
 
+**Live demo:** [https://demo-restaurant-ten-smoky.vercel.app](https://demo-restaurant-ten-smoky.vercel.app)
+
 An HTML/CSS/JavaScript restaurant menu and point-of-sale prototype featuring cart quantities, menu management, printable sample invoices and local sales reporting.
 
 Open with a static web server (e.g. `python -m http.server 8000`) and visit http://localhost:8000. No backend or build is required.
